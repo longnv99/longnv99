@@ -1,17 +1,17 @@
 """Offline tests. Synthetic calendars never go into assets/."""
-from datetime import date, datetime, timedelta, timezone
 import json
-from pathlib import Path
 import tempfile
 import unittest
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
 from xml.etree import ElementTree as ET
 
-from illustration import behavior, activity
 import trail
+from illustration import activity, behavior
 
-END = date(2024, 12, 29)  # Starts on Saturday and ends on Sunday, spanning 54 columns.
+END = date(2024, 12, 29)  # The test year includes leap day and two partial weeks.
 
 
 def fixture(end=END, counts=()):
@@ -43,28 +43,51 @@ class TestTrail(unittest.TestCase):
         self.assertEqual(trail.start_date(date(2024, 2, 29)), date(2023, 3, 1))
         self.assertIn(date(2024, 2, 29), [d.date for d in self.days])
         trail.save(self.days, self.folder, fixture=True)
-        for suffix, weeks in (("", 54), ("-mobile", 13)):
-            tree = ET.parse(self.folder / f"trail{suffix}.svg")
-            cells = tree.findall(".//*[@data-date]")
-            dates = sorted(date.fromisoformat(c.get("data-date")) for c in cells)
-            self.assertEqual(dates[-1], END)
-            self.assertEqual(dates, [d.date for d in self.days[-len(dates):]])
-            self.assertEqual(len(dates), 366 if not suffix else 85)
-            origins = {(d - timedelta(days=d.isoweekday() % 7)) for d in dates}
-            self.assertEqual(len(origins), weeks)
-            for c in cells:
-                d = date.fromisoformat(c.get("data-date"))
-                row = d.isoweekday() % 7
-                col = ((d - min(origins)).days // 7)
-                x = (44 + 26*col if suffix else 53 + 19*col) + 2*row
-                y = 53 + row*(20 if suffix else 16)
-                self.assertTrue(c.get("transform").startswith(f"translate({x} {y})"))
+        for path in self.folder.glob("trail*.svg"):
+            with self.subTest(file=path.name):
+                tree = ET.parse(path)
+                lights = tree.findall(".//*[@data-date]")
+                self.assertEqual([el.get("data-date") for el in lights],
+                                 [str(d.date) for d in self.days[-7:]])
+                self.assertEqual([el.get("data-level") for el in lights],
+                                 ["0", "0", "0", "0", "1", "0", "2"])
+                self.assertEqual([el.find('./*[@class="pulse"]') is not None for el in lights],
+                                 [False, False, False, False, True, False, True])
+                self.assertIn("0, 0, 0, 0, 1, 0, 2", tree.findtext("{*}desc"))
+                self.assertIn("TEST FIXTURE", tree.findtext("{*}title"))
+
+    def test_adventure_sources(self):
+        trail.save(self.days, self.folder, fixture=True)
+        for mobile in ("", "-mobile"):
+            for theme in ("", "-dark"):
+                path = self.folder / f"trail{mobile}{theme}.svg"
+                svg = path.read_text(encoding="utf8")
+                self.assertIn("16s steps(1,end) infinite", svg)
+                fixed = path.with_name(path.stem + "-still.svg").read_text(encoding="utf8")
+                self.assertEqual(fixed, trail.still(svg))
+                self.assertNotIn("@keyframes", fixed)
+                self.assertIn(".frames{transform:translate(0,-627px)}", fixed)
+                for bad in ('id="plate"', 'id="poses" onload="alert()"', 'id="other"'):
+                    with self.assertRaises(ValueError):
+                        trail.validate(svg.replace('id="poses"', bad), 7, plates=("plate", "poses"))
+
+    def test_week_rollover(self):
+        end = date(2025, 1, 2)
+        days = trail.parse_calendar(fixture(end, [4, 1, 2, 3, 4, 1, 2, 3]), end)
+        trail.save(days, self.folder, fixture=True)
+        lights = ET.parse(self.folder / "trail.svg").findall(".//*[@data-date]")
+        self.assertEqual([el.get("data-date") for el in lights], [str(d.date) for d in days[-7:]])
+        self.assertTrue(all(el.find('./*[@class="pulse"]') is not None for el in lights))
+        with self.assertRaises(ValueError):
+            trail.save(days[-6:], self.folder, fixture=True)
 
     def test_all_zero_and_idempotent(self):
         days = trail.parse_calendar(fixture(), END)
         trail.save(days, self.folder, fixture=True)
         first = {p.name: p.read_bytes() for p in self.folder.iterdir()}
-        self.assertEqual(first["trail.svg"].count(b'href="#k0" data-date'), len(days))
+        lights = ET.fromstring(first["trail.svg"]).findall(".//*[@data-date]")
+        self.assertEqual(len(lights), 7)
+        self.assertTrue(all(el.find('./*[@class="pulse"]') is None for el in lights))
         with patch("trail.os.replace") as replace:
             trail.save(days, self.folder, fixture=True)
             replace.assert_not_called()
@@ -104,7 +127,7 @@ class TestTrail(unittest.TestCase):
             with self.assertRaises(ValueError):
                 trail.parse_calendar(data, END)
 
-    def test_failures_preserve_both_files(self):
+    def test_failures_preserve_all_files(self):
         trail.save(self.days, self.folder, fixture=True)
         before = {p.name: p.read_bytes() for p in self.folder.iterdir()}
         with patch("sys.argv", ["trail.py", "--out", str(self.folder)]), \
@@ -115,7 +138,10 @@ class TestTrail(unittest.TestCase):
                 with patch("trail.request", side_effect=error), \
                      self.assertRaises(HTTPError):
                     trail.main()
-        with patch("trail.render", side_effect=[before["trail.svg"].decode()+"\n", "<svg/>"]), \
+        # A change to the first scene must not land if a later one fails validation.
+        scenes = [before["trail.svg"].decode()+"\n", before["trail-dark.svg"].decode(),
+                  before["trail-mobile.svg"].decode(), "<svg/>"]
+        with patch("trail.render", side_effect=scenes), \
              self.assertRaises(ValueError):
             trail.save(self.days, self.folder, fixture=True)
         self.assertEqual(before, {p.name: p.read_bytes() for p in self.folder.iterdir()})
@@ -143,11 +169,36 @@ class TestTrail(unittest.TestCase):
     def test_states_and_thresholds(self):
         cases = {"sleeping": [0], "walking": [1], "playing": [1, 2, 3, 4, 3],
                  "celebrating": [1, 2, 3, 4, 4], "tuna": [2]*7, "record": [2]*6 + [3]}
+        details = {"sleeping": "dozing", "walking": "inspecting the circuit",
+                   "playing": "playing with a ball", "celebrating": "celebrating",
+                   "tuna": "earned a fish", "record": "earned a crown"}
         for state, counts in cases.items():
             days = trail.parse_calendar(fixture(counts=counts), END)
             self.assertEqual(behavior(days)[0], state)
             for mobile in (True, False):
-                trail.validate(activity(days, (2, 3, ["Go"]), mobile, True), 0)
+                for dark in (False, True):
+                    svg = activity(days, (2, 3, ["Go"]), mobile, True, dark=dark)
+                    trail.validate(svg, 0, plates=("plate",))
+                    self.assertIn("TEST FIXTURE", svg)
+                    self.assertIn(details[state], svg)
+                    self.assertIn('aria-label="Go"', svg)
+                    self.assertNotIn("@keyframes", trail.still(svg))
+
+    def test_hood_sources(self):
+        trail.save(self.days, self.folder, fixture=True, stats=(12, 4, ["Go", "Java"]))
+        for size in ("", "-mobile"):
+            for theme in ("", "-dark"):
+                path = self.folder / f"activity{size}{theme}.svg"
+                svg = path.read_text(encoding="utf8")
+                self.assertIn("3 Contributions, 12 Public repos, 4 Stars earned, 1 Streak in days", svg)
+                self.assertIn("Go · Java", svg)
+                self.assertEqual(trail.still(svg),
+                                 path.with_name(path.stem+"-still.svg").read_text(encoding="utf8"))
+                for changed in (svg.replace('id="plate"', 'id="plate" onload="alert()"'),
+                                svg.replace('data:image/webp', 'https://example.com/image'),
+                                svg.replace('data:image/webp;base64,', 'data:image/webp;base64,AAAA')):
+                    with self.assertRaises(ValueError):
+                        trail.validate(changed, 0, plates=("plate",))
 
     def test_local_clock_and_poses(self):
         for hour, target in ((23, "wake"), (2, "code"), (5, "sleep"),

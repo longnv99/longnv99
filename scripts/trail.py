@@ -1,22 +1,22 @@
-"""Render the two GitHub contribution calendars. Standard library, Python 3.10+."""
+"""Render Bug’s weekly adventure, public activity and desk. Python 3.10+."""
 import argparse
+import base64
+import json
+import os
+import re
+import tempfile
 from collections import Counter
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
-import json
-import os
 from pathlib import Path
-import re
-import tempfile
 from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from xml.etree import ElementTree as ET
-
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from illustration import activity, render
-from theme import nighttime, still
+from theme import still
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
@@ -169,8 +169,7 @@ class PublicCalendar(HTMLParser):
             count = self.tips[cell]
             if (count == 0) != (level == 0) or (count and day.count != count):
                 raise ValueError("Public and API calendars disagree")
-            # Retain only corroborated counts. Use the public scale to avoid
-            # letting private activity affect even the shade of a public tile.
+            # Only the signed-out calendar can turn on an activity light.
             result.append(Day(day.date, day.count if count else 0, level))
         return result
 
@@ -210,17 +209,30 @@ def fetch(end):
     return public.visible(days), totals
 
 
-def validate(svg, size):
-    if re.search(r"<!|<\?|@import|@font-face|url\((?!#[\w-]+\))", svg, re.I):
+def validate(svg, size, *, plates=()):
+    if re.search(r"<!|<\?|@import|@font-face|url\((?!#[\w-]+\))", svg, re.IGNORECASE):
         raise ValueError("Unsafe SVG content")
     root = ET.fromstring(svg)
     if root.tag != "{http://www.w3.org/2000/svg}svg" or not root.get("viewBox"):
         raise ValueError("Invalid SVG")
-    allowed = set("svg title desc defs g style linearGradient radialGradient stop "
-                  "path ellipse circle rect use clipPath".split())
+    allowed = {"svg", "title", "desc", "defs", "g", "style", "linearGradient",
+               "radialGradient", "stop", "path", "ellipse", "circle", "rect", "use", "clipPath"}
     ids = {e.get("id") for e in root.iter() if "id" in e.attrib}
     cells = 0
+    missing = set(plates)
     for el in root.iter():
+        if el.tag == "{http://www.w3.org/2000/svg}image":
+            if (el.get("id") not in missing
+                    or set(el.attrib) - {"id", "width", "height", "preserveAspectRatio", "href"}):
+                raise ValueError("Unexpected image attributes")
+            header, _, encoded = el.get("href", "").partition(",")
+            if header != "data:image/webp;base64":
+                raise ValueError("A local WebP plate is required")
+            raw = base64.b64decode(encoded, validate=True)
+            if raw[:4] != b"RIFF" or raw[8:12] != b"WEBP":
+                raise ValueError("Invalid WebP plate")
+            missing.remove(el.get("id"))
+            continue
         if el.tag.split("}")[-1] not in allowed:
             raise ValueError("Unexpected SVG tag")
         for key, val in el.attrib.items():
@@ -231,19 +243,20 @@ def validate(svg, size):
         cells += "data-date" in el.attrib
     if cells != size:
         raise ValueError("Wrong number of contribution days")
+    if missing:
+        raise ValueError("Unexpected image count")
 
 
 def save(days, folder, *, fixture=False, stats=None, now=None):
-    first_sunday = days[-1].date - timedelta(days=days[-1].date.isoweekday() % 7 + 12 * 7)
-    recent = [d for d in days if d.date >= first_sunday]
     documents = {}
-    for mobile, subset in ((False, days), (True, recent)):
-        suffix = "-mobile.svg" if mobile else ".svg"
-        documents["trail" + suffix] = render(subset, mobile=mobile, fixture=fixture)
-        if stats:
-            documents["activity" + suffix] = activity(days, stats, mobile, fixture)
-    for name, svg in list(documents.items()):
-        documents[name.replace(".svg", "-dark.svg")] = nighttime(svg)
+    for mobile in (False, True):
+        suffix = "-mobile" if mobile else ""
+        for theme in ("", "-dark"):
+            documents[f"trail{suffix}{theme}.svg"] = render(
+                days[-7:], mobile=mobile, fixture=fixture, dark=bool(theme))
+            if stats:
+                documents[f"activity{suffix}{theme}.svg"] = activity(
+                    days, stats, mobile, fixture, dark=bool(theme))
     if now and not fixture:
         for suffix in (".svg", "-dark.svg"):
             pose = Path(__file__).with_name("poses") / (desk_pose(now) + suffix)
@@ -257,16 +270,10 @@ def save(days, folder, *, fixture=False, stats=None, now=None):
             dest = folder / name
             if fixture and dest.resolve().is_relative_to(ASSETS.resolve()):
                 raise ValueError("Fixture output must stay outside published assets")
-            if name.startswith("desk"):
-                # Only the audited local WebP plate may be embedded in the desk illustration.
-                svg_body, images = re.subn(r'<image id="plate" [^<>]*?href="data:image/webp;base64,[A-Za-z0-9+/=]+"/>',
-                                           '<g id="plate"/>', svg)
-                if images != 1:
-                    raise ValueError("Unexpected desk artwork")
-                validate(svg_body, 0)
+            if name.startswith("trail"):
+                validate(svg, 7, plates=("plate", "poses"))
             else:
-                sizes = {"trail.svg": len(days), "trail-mobile.svg": len(recent)}
-                validate(svg, sizes.get(name.replace("-dark", "").replace("-still", ""), 0))
+                validate(svg, 0, plates=("plate",))
             content = svg.encode("utf-8")
             if dest.is_file() and dest.read_bytes() == content:
                 continue

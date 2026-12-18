@@ -79,12 +79,12 @@ A responsive web terminal with CRT scanlines, neon accents, and interactive navi
   <source media="(max-width: 960px)" srcset="./assets/activity-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/activity.svg">
-  <img width="100%" src="./assets/activity.svg" alt="Bug inspects my public GitHub contributions, streak, repositories, stars, and most used languages.">
+  <img width="100%" src="./assets/activity.svg" alt="Bug taps Enter inside an open computer beside my public contributions, repositories, stars, streak and top languages.">
 </picture>
 
 ## Bug’s Adventure
 
-Bug followed a flicker of light from the farm across [my GitHub contributions](https://github.com/longnv99?tab=overview).
+Bug found a bug. Each light marks one of the last seven days, oldest first. It glows when I make a [public contribution](https://github.com/longnv99?tab=overview).
 
 <picture>
   <source media="(max-width: 960px) and (prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/trail-mobile-dark-still.svg">
@@ -95,7 +95,7 @@ Bug followed a flicker of light from the farm across [my GitHub contributions](h
   <source media="(max-width: 960px)" srcset="./assets/trail-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/trail-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/trail.svg">
-  <img width="100%" src="./assets/trail.svg" alt="Bug chases a tiny visitor beside my contribution calendar. Taller keys mark more active days.">
+  <img width="100%" src="./assets/trail.svg" alt="Bug sits on a circuit board, reaches for a little beetle, then dozes off beside seven activity lights.">
 </picture>
 
 <details>
