@@ -1,31 +1,135 @@
-[![MasterHead](https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/c83c004e-1370-4756-88e5-4071de797088/dgdq8br-09cc7ad6-a021-47a5-b0e0-917b12b0f7a7.gif?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiJcL2ZcL2M4M2MwMDRlLTEzNzAtNDc1Ni04OGU1LTQwNzFkZTc5NzA4OFwvZGdkcThici0wOWNjN2FkNi1hMDIxLTQ3YTUtYjBlMC05MTdiMTJiMGY3YTcuZ2lmIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.tqRMtE-b2QiI2nnefNxSDMJvZCcYqFmq2ccg_Xfzqb8)](https://snoopy99.vercel.app)
-<h1 align="center">Hi 👋, I'm Nguyen Van Long</h1>
-<h3 align="center">A passionate frontend developer from Vietnam</h3>
-<img align="right" alt="cat-black" width="260" src="https://i.pinimg.com/originals/ae/3b/44/ae3b449c38394c94d886c81b8b2b938d.gif">
+<picture>
+  <source media="(max-width: 960px) and (prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/hero-mobile-dark-still.svg">
+  <source media="(max-width: 960px) and (prefers-reduced-motion: reduce)" srcset="./assets/hero-mobile-still.svg">
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/hero-dark-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/hero-still.svg">
+  <source media="(max-width: 960px) and (prefers-color-scheme: dark)" srcset="./assets/hero-mobile-dark.svg">
+  <source media="(max-width: 960px)" srcset="./assets/hero-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero.svg">
+  <img width="100%" src="./assets/hero.svg" alt="Hi, I’m Snoopy! Nguyen Van Long, Software Engineer (@longnv99). Bug steps on Enter and looks puzzled as the build passes.">
+</picture>
 
-<p align="left"> <img src="https://komarev.com/ghpvc/?username=longnv99&label=Profile%20views&color=0e75b6&style=flat" alt="longnv99" /> </p>
+**It works. But why?**<br>
+Snoopy writes the code. Bug makes it interesting.
 
-- 🔭 I’m currently working on **Portfolio**
+## Behind the keyboard
 
-- 🌱 I’m currently learning **React Native**
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/desk-dark-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/desk-still.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/desk-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/desk.svg">
+  <img align="right" width="22%" src="./assets/desk.svg" alt="Bug at my desk">
+</picture>
 
-- 💬 Ask me about **React**
+I’m Long, also known as Snoopy, a software engineer based in Vietnam. I build web apps, backend services, and small 3D worlds for the browser.
 
-- 📫 How to reach me **litlong99@gmail.com**
+Meet **Bug**, my little black cat and unofficial Chief Bug Officer. He stepped on Enter once. The build passed. We’re still investigating.
 
-- ⚡ Fun fact **I am Funny**
+**[Play Slow Life](https://slow-life-farm-brown.vercel.app/)** · [Source code](https://github.com/longnv99/slow-life-farm) · [Portfolio](https://snoopy.io.vn/)
 
-<h3 align="left">Connect with me:</h3>
-<p align="left">
-<a href="https://fb.com/https://www.facebook.com/longlit99" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/facebook.svg" alt="https://www.facebook.com/longlit99" height="30" width="40" /></a>
-<a href="https://instagram.com/litlong99" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg" alt="litlong99" height="30" width="40" /></a>
+## Built by Snoopy
+
+### [Slow Life — Lakeside Farm Retreat](https://github.com/longnv99/slow-life-farm)
+
+<a href="https://slow-life-farm-brown.vercel.app/"><picture><source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/slow-life-dark-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/slow-life-still.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/slow-life-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/slow-life.svg"><img src="./assets/slow-life.svg" width="100%" alt="Bug watches a fishing float from a wooden pier as a tiny farm spills out of the screen. Open Slow Life."></picture></a>
+
+Grow crops, tend to the animals, and fish from a quiet pier in this first-person browser game.<br>
+**React · TypeScript · Three.js** · [Play now](https://slow-life-farm-brown.vercel.app/)
+
+<a href="https://github.com/longnv99/boilerplate-nestjs"><picture><source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/nestjs-dark-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/nestjs-still.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/nestjs-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/nestjs.svg"><img align="right" width="22%" src="./assets/nestjs.svg" alt="Bug finds a key in the server"></picture></a>
+
+### [NestJS Boilerplate](https://github.com/longnv99/boilerplate-nestjs)
+
+A NestJS starter with MongoDB repositories, JWT authentication, and role-based access control.<br>
+**NestJS · MongoDB · Passport.js**
+
+<a href="https://github.com/longnv99/vibe-code-ui-cyberpunk"><picture><source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/terminal-dark-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/terminal-still.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/terminal.svg"><img align="right" width="22%" src="./assets/terminal.svg" alt="Bug follows the cursor"></picture></a>
+
+### [Cyberpunk Terminal](https://github.com/longnv99/vibe-code-ui-cyberpunk)
+
+A responsive web terminal with CRT scanlines, neon accents, and interactive navigation.<br>
+**HTML · CSS · JavaScript** · [Live demo](https://vibe-code-ui-cyberpunk.vercel.app/)
+
+## Snoopy’s toolbox
+
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/toolbox-dark-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/toolbox-still.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/toolbox-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/toolbox.svg">
+  <img align="right" width="38%" src="./assets/toolbox.svg" alt="Bug tests the Enter key">
+</picture>
+
+**Web** · TypeScript, React, Next.js<br>
+**Backend** · Node.js, NestJS<br>
+**Database** · MongoDB<br>
+**3D** · Three.js, React Three Fiber<br>
+**Tools** · Git, Vite, Docker
+
+## Under the hood
+
+<picture>
+  <source media="(max-width: 960px) and (prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/activity-mobile-dark-still.svg">
+  <source media="(max-width: 960px) and (prefers-reduced-motion: reduce)" srcset="./assets/activity-mobile-still.svg">
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/activity-dark-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/activity-still.svg">
+  <source media="(max-width: 960px) and (prefers-color-scheme: dark)" srcset="./assets/activity-mobile-dark.svg">
+  <source media="(max-width: 960px)" srcset="./assets/activity-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/activity.svg">
+  <img width="100%" src="./assets/activity.svg" alt="Bug inspects my public GitHub contributions, streak, repositories, stars, and most used languages.">
+</picture>
+
+## Bug’s Adventure
+
+Bug followed a flicker of light from the farm across [my GitHub contributions](https://github.com/longnv99?tab=overview).
+
+<picture>
+  <source media="(max-width: 960px) and (prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/trail-mobile-dark-still.svg">
+  <source media="(max-width: 960px) and (prefers-reduced-motion: reduce)" srcset="./assets/trail-mobile-still.svg">
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/trail-dark-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/trail-still.svg">
+  <source media="(max-width: 960px) and (prefers-color-scheme: dark)" srcset="./assets/trail-mobile-dark.svg">
+  <source media="(max-width: 960px)" srcset="./assets/trail-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/trail-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/trail.svg">
+  <img width="100%" src="./assets/trail.svg" alt="Bug chases a tiny visitor beside my contribution calendar. Taller keys mark more active days.">
+</picture>
+
+<details>
+<summary>Who's the real developer?</summary>
+
+Meet Bug.
+
+**Position** · Chief Bug Officer<br>
+**Experience** · 9 lives<br>
+**Specialization** · Random keyboard input<br>
+**Favorite command** · `git push --force`<br>
+**Productivity** · 16 hours of sleep per day<br>
+**Salary** · Unlimited tuna
+
+</details>
+
+## Say hello
+
+<a href="mailto:litlong99@gmail.com"><picture><source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/mail-dark-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/mail-still.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/mail-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/mail.svg"><img align="right" width="18%" src="./assets/mail.svg" alt="Bug brings mail"></picture></a>
+
+Want to talk about a project or swap notes on browser games? I’d love to hear from you.
+
+[Email](mailto:litlong99@gmail.com) · [Portfolio](https://snoopy.io.vn/) · [Facebook](https://www.facebook.com/longlit99)
+
+## End of the day
+
+<p align="center">
+  <picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/asleep-dark-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/asleep-still.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/asleep-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/asleep.svg">
+  <img width="66%" src="./assets/asleep.svg" alt="Bug sleeps on the keyboard beside the coral Enter key. The monitor is on standby and the mouse cord curls into a question mark.">
+</picture>
+  <br>
+  <em>Build passed. Cat asleep.</em>
 </p>
-
-<h3 align="left">Languages and Tools:</h3>
-<p align="left"> <a href="https://developer.android.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/android/android-original-wordmark.svg" alt="android" width="40" height="40"/> </a> <a href="https://babeljs.io/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/babeljs/babeljs-icon.svg" alt="babel" width="40" height="40"/> </a> <a href="https://getbootstrap.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/bootstrap/bootstrap-plain-wordmark.svg" alt="bootstrap" width="40" height="40"/> </a> <a href="https://www.chartjs.org" target="_blank" rel="noreferrer"> <img src="https://www.chartjs.org/media/logo-title.svg" alt="chartjs" width="40" height="40"/> </a> <a href="https://www.w3schools.com/css/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original-wordmark.svg" alt="css3" width="40" height="40"/> </a> <a href="https://www.figma.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/figma/figma-icon.svg" alt="figma" width="40" height="40"/> </a> <a href="https://git-scm.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="git" width="40" height="40"/> </a> <a href="https://www.w3.org/html/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="html5" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="javascript" width="40" height="40"/> </a> <a href="https://jestjs.io" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/jestjsio/jestjsio-icon.svg" alt="jest" width="40" height="40"/> </a> <a href="https://kotlinlang.org" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/kotlinlang/kotlinlang-icon.svg" alt="kotlin" width="40" height="40"/> </a> <a href="https://nextjs.org/" target="_blank" rel="noreferrer"> <img src="https://cdn.worldvectorlogo.com/logos/nextjs-2.svg" alt="nextjs" width="40" height="40"/> </a> <a href="https://postman.com" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/getpostman/getpostman-icon.svg" alt="postman" width="40" height="40"/> </a> <a href="https://reactjs.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original-wordmark.svg" alt="react" width="40" height="40"/> </a> <a href="https://reactnative.dev/" target="_blank" rel="noreferrer"> <img src="https://reactnative.dev/img/header_logo.svg" alt="reactnative" width="40" height="40"/> </a> <a href="https://redux.js.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/redux/redux-original.svg" alt="redux" width="40" height="40"/> </a> <a href="https://sass-lang.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/sass/sass-original.svg" alt="sass" width="40" height="40"/> </a> <a href="https://tailwindcss.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg" alt="tailwind" width="40" height="40"/> </a> <a href="https://www.typescriptlang.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="typescript" width="40" height="40"/> </a> <a href="https://vuejs.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/vuejs/vuejs-original-wordmark.svg" alt="vuejs" width="40" height="40"/> </a> <a href="https://webpack.js.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/d00d0969292a6569d45b06d3f350f463a0107b0d/icons/webpack/webpack-original-wordmark.svg" alt="webpack" width="40" height="40"/> </a> </p>
-
-<p><img align="left" src="https://github-readme-stats.vercel.app/api/top-langs?username=longnv99&show_icons=true&locale=en&layout=compact" alt="longnv99" /></p>
-
-<p>&nbsp;<img align="center" src="https://github-readme-stats.vercel.app/api?username=longnv99&show_icons=true&locale=en" alt="longnv99" /></p>
-
-<p><img align="center" src="https://github-readme-streak-stats.herokuapp.com/?user=longnv99&" alt="longnv99" /></p>

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 $width $height" role="img">
+<title>Bug’s Adventure · $caption</title>
+<desc>Each key is a day, Sunday through Saturday. Taller keys mean more contributions. Bug follows a butterfly along the front of the board.</desc>
+<defs>
+  <linearGradient id="desk" x2=".25" y2="1">
+    <stop stop-color="#f1fff9"/><stop offset=".5" stop-color="#caf4e5"/><stop offset="1" stop-color="#e7fcf5"/>
+  </linearGradient>
+  <linearGradient id="coral" x2=".4" y2="1">
+    <stop stop-color="#ffc08d"/><stop offset=".6" stop-color="#ff875f"/><stop offset="1" stop-color="#df593e"/>
+  </linearGradient>
+  <g id="wing" fill="url(#coral)" stroke="#d0593c" stroke-width=".5">
+    <path d="M0 2C4-12 19-16 15-5Q13 1 0 2Z"/>
+    <path d="M0 2Q13-2 10 6C7 12 2 9 0 2Z"/>
+  </g>
+  <g id="print" fill="#529c83">
+    <path d="M-5 2Q0-7 5 2Q9 8 0 6Q-8 8-5 2"/>
+    <ellipse cx="-6" cy="-3" rx="1.8" ry="2.5"/><ellipse cy="-6" rx="2" ry="2.7"/><ellipse cx="6" cy="-3" rx="1.8" ry="2.5"/>
+  </g>
+  $keys
+</defs>
+<style>
+.questions{opacity:0}
+.flight{transform:translate(103px,-78px) rotate(20deg)}
+@media (prefers-reduced-motion:no-preference) {
+  .rotor{animation:mill 18s linear infinite}
+  .motes{animation:float 4.2s ease-in-out infinite alternate}
+  @keyframes mill{to{transform:rotate(360deg)}}
+  @keyframes float{from{transform:translate(0);opacity:.45}to{transform:translate(6px,-7px);opacity:1}}
+  .walk,.head,.breath,.tail,.eyes,.step0,.step1,.flight,.questions,.jump,.shade,.gaze,.feet{animation:16s linear infinite}
+  .walk{animation-name:walk}
+  @keyframes walk{0%,18.75%,100%{transform:translateX(0)}50%,53%{transform:translateX(128px)}58.5%,81.25%{transform:translateX(160px)}}
+  .step0{animation-name:step0}.step1{animation-name:step1}
+  $steps
+  .jump{animation-name:jump}
+  @keyframes jump{0%,50%,53%,58.5%,61%,100%{transform:translateY(0)}54.375%,57.125%{transform:translateY(-14px)}55.75%{transform:translateY(-19px)}}
+  .feet{animation-name:tuck;transform-origin:0 -25px}
+  @keyframes tuck{0%,53%,58.5%,100%{transform:scaleY(1)}55.5%{transform:scaleY(.72)}}
+  .shade{animation-name:fade}
+  @keyframes fade{0%,53%,58.5%,100%{opacity:1}55.75%{opacity:.4}}
+  .breath{animation-name:breath;transform-origin:0 -16px}
+  @keyframes breath{
+    0%,17%,25%,33%,41%,50%,54%,58%,62%,81%,100%{transform:scaleY(1)}
+    10%,21%,29%,37%,45%,71%,89%,96%{transform:scaleY(1.034)}
+    52.8%{transform:scaleY(.81)}59.5%{transform:scaleY(.86)}
+  }
+  .tail{animation:wag 3.2s ease-in-out infinite;transform-origin:-37px -51px}
+  @keyframes wag{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(10deg)}}
+  .head{animation-name:look;animation-timing-function:ease-in-out}
+  @keyframes look{
+    0%,18%,50%,61%,81%,100%{transform:translate(0) rotate(0deg)}
+    6%,10%{transform:translate(2px,5px) rotate(14deg)}
+    8%{transform:translate(4px,6px) rotate(11deg)}
+    23%,39%{transform:translateY(-2px) rotate(-8deg)}
+    31%,47%{transform:translateY(1px) rotate(5deg)}
+    52.8%{transform:translateY(10px) rotate(13deg)}
+    55.5%{transform:translateY(-3px) rotate(-6deg)}
+    59.5%{transform:translateY(8px)}
+    66%,78%{transform:rotate(-14deg)}
+    87%{transform:rotate(-23deg)}
+    95%{transform:translate(2px,2px) rotate(9deg)}
+  }
+  .eyes{animation-name:blink;transform-origin:5px -5px}
+  @keyframes blink{0%,13%,14.5%,48%,49.5%,75%,76.5%,97%,99%,100%{transform:scaleY(1)}13.7%,48.7%,75.7%,98%{transform:scaleY(.06)}}
+  .gaze{animation-name:track}
+  @keyframes track{0%,17%,56%,94%,100%{transform:translate(0)}7%{transform:translateY(2px)}64%,80%{transform:translate(-1px,-.8px)}85%{transform:translate(-3px,0)}}
+  .flight{animation-name:flit;animation-timing-function:ease-in-out}
+  @keyframes flit{
+    0%,100%{transform:translate(103px,-78px) rotate(20deg)}
+    7%{transform:translate(88px,-54px) rotate(-23deg)}
+    18%{transform:translate(118px,-89px) rotate(18deg)}
+    28%{transform:translate(154px,-69px) rotate(38deg)}
+    39%{transform:translate(190px,-103px) rotate(-5deg)}
+    50%{transform:translate(219px,-63px) rotate(26deg)}
+    56%{transform:translate(259px,-107px) rotate(-9deg)}
+    62.5%{transform:translate(210px,-105px) rotate(-20deg)}
+    66%,80%{transform:translate(203px,-108px) rotate(-18deg)}
+    85%{transform:translate(149px,-115px) rotate(-30deg)}
+    93%{transform:translate(91px,-97px) rotate(8deg)}
+  }
+  .wings{animation:flutter .32s ease-in-out infinite alternate}
+  @keyframes flutter{from{transform:scaleX(.55)}to{transform:scaleX(1)}}
+  .questions{animation-name:pop;transform-origin:0 0}
+  @keyframes pop{0%,63%,82%,100%{opacity:0;transform:scale(.1)}66%{opacity:1;transform:scale(1.1)}68%,79%{opacity:1;transform:scale(1)}}
+  .second{animation-delay:.24s}
+}
+</style>
+<rect width="100%" height="100%" fill="url(#desk)"/>
+$board
+<g transform="translate(935 284)">$mill</g>
+<g transform="translate($origin $ground)">
+  $prints
+  <g class="walk">
+    $bug
+    <g transform="translate(0 -112) rotate(-17)"><g class="questions"><use href="#mark"/></g></g>
+    <g transform="translate(17 -106) rotate(12) scale(.68)"><g class="questions second"><use href="#mark"/></g></g>
+  </g>
+  <g class="flight">
+    <g class="night-lights" opacity="0">
+      <radialGradient id="fire"><stop stop-color="#ffde76"/><stop offset="1" stop-color="#ffaf37" stop-opacity="0"/></radialGradient>
+      <circle r="27" fill="url(#fire)" opacity=".58"/><circle r="5.5" fill="#fff29b"/>
+    </g>
+    <g class="wings"><use href="#wing"/><use href="#wing" transform="scale(-1 1)"/></g>
+    <path class="thorax" d="M0-3V6" stroke="#5d3629" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M-4-8Q0-7 0-3Q0-7 4-8" stroke="#6d4134" fill="none"/>
+  </g>
+</g>
+$footer
+</svg>

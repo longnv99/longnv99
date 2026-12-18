@@ -1,0 +1,53 @@
+name: Snoopy and Bug
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 06:17, 09:17, 12:17, 14:17, 18:17, 22:17 in Vietnam.
+    - cron: '17 2,5,7,11,15,23 * * *'
+
+permissions: {}
+
+concurrency:
+  group: bug-profile
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'longnv99/longnv99' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test calendar and artwork
+        run: python3 -B -m unittest discover -s scripts -p 'test_*.py'
+      - name: Verify public activity and generate artwork
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/trail.py
+      - name: Update only generated assets
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          files=(assets/{desk,activity,activity-mobile,trail,trail-mobile}{,-dark}{,-still}.svg)
+          git add -- "${files[@]}"
+          if git diff --cached --quiet -- "${files[@]}"; then
+            echo "No changes."
+            exit 0
+          fi
+          git diff --cached --check -- "${files[@]}"
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Refresh Bug’s desk and public activity' -- "${files[@]}"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0='http.https://github.com/.extraheader'
+          GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          export GIT_CONFIG_VALUE_0
+          git push origin "HEAD:refs/heads/$DEFAULT_BRANCH"

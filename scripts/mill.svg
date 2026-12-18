@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-106 -115 224 142">
+<defs>
+  <linearGradient id="lawn" x2=".2" y2="1"><stop stop-color="#a7f3d0"/><stop offset="1" stop-color="#71caa2"/></linearGradient>
+  <radialGradient id="tree" cx=".3" cy=".18" r=".85"><stop stop-color="#a7f3d0"/><stop offset=".5" stop-color="#10b981"/><stop offset="1" stop-color="#086b53"/></radialGradient>
+  <linearGradient id="ivory"><stop stop-color="#fffef6"/><stop offset=".55" stop-color="#f4efdf"/><stop offset="1" stop-color="#c4c6ac"/></linearGradient>
+  <radialGradient id="lamp"><stop stop-color="#ffcc81" stop-opacity=".8"/><stop offset="1" stop-color="#ffd586" stop-opacity="0"/></radialGradient>
+  <g id="pine">
+    <ellipse fill="url(#contact)" rx="22" ry="5"/>
+    <path stroke="#875c42" stroke-width="6" stroke-linecap="round" d="M0-22V-3"/>
+    <path fill="url(#tree)" d="M-14-24Q-9-51 0-51Q9-51 14-24C21-5-21-5-14-24Z"/>
+  </g>
+  <g id="sail">
+    <path fill="#db9b66" d="M-2 0V-35Q0-37 2-35V0Z"/>
+    <rect x="1" y="-36" width="9" height="26" rx="2" fill="url(#ivory)" stroke="#bc976a"/>
+  </g>
+</defs>
+<ellipse rx="108" ry="25" cy="7" fill="url(#contact)" opacity=".54"/>
+<ellipse rx="92" ry="21" cy="-1" fill="#28795c"/>
+<ellipse rx="92" ry="21" cy="-5" fill="url(#lawn)"/>
+<use href="#pine" transform="translate(45 -10) scale(1.2)"/>
+<use href="#pine" transform="translate(67 -4) scale(.84)"/>
+<ellipse rx="42" ry="10" fill="url(#contact)"/>
+<path d="M-26-3L-16-57H16L26-3Q0 10-26-3Z" fill="url(#ivory)"/>
+<path d="M-23-54Q-26-57-6-79Q0-86 6-79Q26-57 23-54Q-1-48-23-54Z" fill="url(#tree)"/>
+<path d="M-8 2V-12A7 7 0 0 1 6-12V2Z" fill="#614b40"/>
+<rect x="11" y="-18" width="7" height="9" rx="2" fill="#fff5ef"/>
+<use href="#pine" transform="translate(-57 -3) scale(.75)"/>
+<path d="M-37-1V-36" stroke="#45685a" stroke-width="3"/>
+<rect x="-42" y="-42" width="10" height="11" rx="3" fill="#fff5ef" stroke="#476452"/>
+<path d="M-44-41L-37-48L-30-41Z" fill="#45685a"/>
+<g transform="translate(-2 -52)">
+  <g class="rotor">
+    <use href="#sail"/><use href="#sail" transform="rotate(90)"/>
+    <use href="#sail" transform="rotate(180)"/><use href="#sail" transform="rotate(270)"/>
+  </g>
+  <circle r="5" fill="#ff896f"/>
+</g>
+<g class="night-lights" opacity="0">
+  <circle cx="-37" cy="-36" r="24" fill="url(#lamp)"/><circle cx="15" cy="-14" r="14" fill="url(#lamp)"/>
+  <g fill="#ffdd85" class="motes"><circle cx="-75" cy="-48" r="2"/><circle cx="39" cy="-42" r="2"/><circle cx="76" cy="-58" r="1.5"/></g>
+</g>
+</svg>
