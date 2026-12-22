@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="60 0 1080 400" role="img">
 <title>Bug’s Adventure · Dec 16, 2026 – Dec 22, 2026 UTC</title>
-<desc>Bug spots a beetle, reaches for it, tilts his head and falls asleep. Daily public contributions from left to right were 11, 15, 14, 8, 89, 68, 1. Each active day lights up.</desc>
+<desc>Bug spots a beetle, reaches for it, tilts his head and falls asleep. Daily public contributions from left to right were 11, 15, 14, 8, 89, 68, 8. Each active day lights up.</desc>
 <style>
 .frames{transform:translate(0,-627px)}
 .fly{transform:translate(313px,40px) rotate(-15deg)}
@@ -102,8 +102,8 @@
   <ellipse class="pulse" rx="29" ry="19" fill="url(#mint)" style="animation-delay:-3.50s"/>
   <ellipse rx="6" ry="2.7" fill="#c2ffdf"/>
 </g>
-<g transform="translate(780 352) scale(1.32)" data-date="2026-12-22" data-level="1">
-  <title>2026-12-22 UTC · 1 public contribution</title>
+<g transform="translate(780 352) scale(1.32)" data-date="2026-12-22" data-level="2">
+  <title>2026-12-22 UTC · 8 public contributions</title>
   <ellipse rx="12" ry="7" cy="1.3" fill="#bd8341"/>
   <ellipse rx="12" ry="7" fill="#ffdc94"/>
   <ellipse rx="10" ry="5.3" fill="#058361"/>
