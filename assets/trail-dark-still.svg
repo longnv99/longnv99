@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img">
-<title>Bug’s Adventure · Dec 15, 2026 – Dec 21, 2026 UTC</title>
-<desc>Bug spots a beetle, reaches for it, tilts his head and falls asleep. Daily public contributions from left to right were 10, 11, 15, 14, 8, 89, 68. Each active day lights up.</desc>
+<title>Bug’s Adventure · Dec 16, 2026 – Dec 22, 2026 UTC</title>
+<desc>Bug spots a beetle, reaches for it, tilts his head and falls asleep. Daily public contributions from left to right were 11, 15, 14, 8, 89, 68, 1. Each active day lights up.</desc>
 <style>
 .frames{transform:translate(0,-627px)}
 .fly{transform:translate(313px,40px) rotate(-15deg)}
@@ -24,56 +24,56 @@
   <path class="trace" d="M289 308H920" stroke="#fffcac" stroke-width="4" stroke-linecap="round" stroke-dasharray="21 688" fill="none"/>
   <ellipse class="shine" cx="127" cy="168" rx="87" ry="84" fill="url(#mint)"/>
   <ellipse class="pulse" cx="1044" cy="177" rx="125" ry="66" fill="url(#lamp)"/>
-<g transform="translate(435 352) scale(1)" data-date="2026-12-15" data-level="2">
-  <title>2026-12-15 UTC · 10 public contributions</title>
+<g transform="translate(435 352) scale(1)" data-date="2026-12-16" data-level="3">
+  <title>2026-12-16 UTC · 11 public contributions</title>
   <ellipse rx="12" ry="7" cy="1.3" fill="#bd8341"/>
   <ellipse rx="12" ry="7" fill="#ffdc94"/>
   <ellipse rx="10" ry="5.3" fill="#98fff0"/>
   <ellipse class="pulse" rx="29" ry="19" fill="url(#mint)" style="animation-delay:-0.00s"/>
   <ellipse rx="6" ry="2.7" fill="#c2ffdf"/>
 </g>
-<g transform="translate(490 352) scale(1)" data-date="2026-12-16" data-level="3">
-  <title>2026-12-16 UTC · 11 public contributions</title>
+<g transform="translate(490 352) scale(1)" data-date="2026-12-17" data-level="3">
+  <title>2026-12-17 UTC · 15 public contributions</title>
   <ellipse rx="12" ry="7" cy="1.3" fill="#bd8341"/>
   <ellipse rx="12" ry="7" fill="#ffdc94"/>
   <ellipse rx="10" ry="5.3" fill="#98fff0"/>
   <ellipse class="pulse" rx="29" ry="19" fill="url(#mint)" style="animation-delay:-0.70s"/>
   <ellipse rx="6" ry="2.7" fill="#c2ffdf"/>
 </g>
-<g transform="translate(545 352) scale(1)" data-date="2026-12-17" data-level="3">
-  <title>2026-12-17 UTC · 15 public contributions</title>
+<g transform="translate(545 352) scale(1)" data-date="2026-12-18" data-level="3">
+  <title>2026-12-18 UTC · 14 public contributions</title>
   <ellipse rx="12" ry="7" cy="1.3" fill="#bd8341"/>
   <ellipse rx="12" ry="7" fill="#ffdc94"/>
   <ellipse rx="10" ry="5.3" fill="#98fff0"/>
   <ellipse class="pulse" rx="29" ry="19" fill="url(#mint)" style="animation-delay:-1.40s"/>
   <ellipse rx="6" ry="2.7" fill="#c2ffdf"/>
 </g>
-<g transform="translate(600 352) scale(1)" data-date="2026-12-18" data-level="3">
-  <title>2026-12-18 UTC · 14 public contributions</title>
+<g transform="translate(600 352) scale(1)" data-date="2026-12-19" data-level="2">
+  <title>2026-12-19 UTC · 8 public contributions</title>
   <ellipse rx="12" ry="7" cy="1.3" fill="#bd8341"/>
   <ellipse rx="12" ry="7" fill="#ffdc94"/>
   <ellipse rx="10" ry="5.3" fill="#98fff0"/>
   <ellipse class="pulse" rx="29" ry="19" fill="url(#mint)" style="animation-delay:-2.10s"/>
   <ellipse rx="6" ry="2.7" fill="#c2ffdf"/>
 </g>
-<g transform="translate(655 352) scale(1)" data-date="2026-12-19" data-level="2">
-  <title>2026-12-19 UTC · 8 public contributions</title>
+<g transform="translate(655 352) scale(1)" data-date="2026-12-20" data-level="4">
+  <title>2026-12-20 UTC · 89 public contributions</title>
   <ellipse rx="12" ry="7" cy="1.3" fill="#bd8341"/>
   <ellipse rx="12" ry="7" fill="#ffdc94"/>
   <ellipse rx="10" ry="5.3" fill="#98fff0"/>
   <ellipse class="pulse" rx="29" ry="19" fill="url(#mint)" style="animation-delay:-2.80s"/>
   <ellipse rx="6" ry="2.7" fill="#c2ffdf"/>
 </g>
-<g transform="translate(710 352) scale(1)" data-date="2026-12-20" data-level="4">
-  <title>2026-12-20 UTC · 89 public contributions</title>
+<g transform="translate(710 352) scale(1)" data-date="2026-12-21" data-level="4">
+  <title>2026-12-21 UTC · 68 public contributions</title>
   <ellipse rx="12" ry="7" cy="1.3" fill="#bd8341"/>
   <ellipse rx="12" ry="7" fill="#ffdc94"/>
   <ellipse rx="10" ry="5.3" fill="#98fff0"/>
   <ellipse class="pulse" rx="29" ry="19" fill="url(#mint)" style="animation-delay:-3.50s"/>
   <ellipse rx="6" ry="2.7" fill="#c2ffdf"/>
 </g>
-<g transform="translate(765 352) scale(1)" data-date="2026-12-21" data-level="4">
-  <title>2026-12-21 UTC · 68 public contributions</title>
+<g transform="translate(765 352) scale(1)" data-date="2026-12-22" data-level="1">
+  <title>2026-12-22 UTC · 1 public contribution</title>
   <ellipse rx="12" ry="7" cy="1.3" fill="#bd8341"/>
   <ellipse rx="12" ry="7" fill="#ffdc94"/>
   <ellipse rx="10" ry="5.3" fill="#98fff0"/>
